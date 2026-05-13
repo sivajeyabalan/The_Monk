@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monks — About</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  /* PAGE HERO */
+  .page-hero {
+    position: relative; min-height: 80vh; padding: 200px 56px 100px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(2,24,39,0.5), rgba(2,24,39,0.95)),
+      url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2200&q=80") center/cover no-repeat;
+  }
+  .page-hero-pattern {
+    position: absolute; inset: 0; opacity: 0.18; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><g fill='none' stroke='%23c9a55b' stroke-width='0.6' opacity='0.6'><circle cx='300' cy='300' r='280'/><circle cx='300' cy='300' r='220'/><circle cx='300' cy='300' r='160'/><circle cx='300' cy='300' r='100'/><circle cx='300' cy='300' r='40'/><g><line x1='300' y1='20' x2='300' y2='580'/><line x1='20' y1='300' x2='580' y2='300'/></g></g></svg>");
+    background-position: 90% center; background-repeat: no-repeat; background-size: 700px;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .crumbs { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .crumbs a { color: rgba(245,237,224,0.6); }
+  .page-hero h1 {
+    font-family: var(--f-display); font-weight: 300;
+    font-size: clamp(56px, 10vw, 160px); line-height: 0.92; letter-spacing: -0.02em;
+  }
+  .page-hero h1 .script { display: block; color: var(--gold); font-size: 0.45em; margin-bottom: -8px; }
+  .page-hero .lead { max-width: 600px; margin-top: 30px; font-size: 18px; }
+
+  /* PHILOSOPHY */
+  .philosophy { position: relative; }
+  .philosophy-pattern {
+    position: absolute; inset: 0; opacity: 0.04; pointer-events: none;
+  }
+  .ph-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 90px; align-items: center; }
+  .ph-text .meta-quote {
+    font-family: var(--f-display); font-style: italic; font-size: 26px; color: var(--gold);
+    line-height: 1.4; padding: 24px 0 24px 28px; border-left: 1px solid var(--gold);
+    margin: 36px 0;
+  }
+  .ph-imgs { position: relative; height: 700px; }
+  .ph-imgs .imgframe { position: absolute; }
+  .ph-imgs .a { top: 0; left: 0; width: 60%; height: 70%; }
+  .ph-imgs .b { bottom: 0; right: 0; width: 55%; height: 55%; }
+  .ph-imgs .label {
+    position: absolute; bottom: 60px; right: -40px; z-index: 5;
+    background: var(--navy-ink); border: 1px solid var(--gold); border-radius: 999px;
+    padding: 16px 28px; font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold);
+  }
+  .ph-imgs .label em { font-family: var(--f-script); font-style: normal; font-size: 22px; text-transform: none; margin-right: 6px; vertical-align: -2px; }
+
+  /* TIMELINE */
+  .timeline {
+    background: var(--navy-ink); position: relative; overflow: hidden;
+  }
+  .timeline::before {
+    content: ""; position: absolute; inset: 0; opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'><g fill='none' stroke='%23c9a55b' stroke-width='0.6'><path d='M40 4 L76 40 L40 76 L4 40 Z'/><circle cx='40' cy='40' r='18'/><path d='M40 22 L58 40 L40 58 L22 40 Z'/></g></svg>");
+  }
+  .tl-track {
+    position: relative; max-width: 1200px; margin: 0 auto;
+    padding: 20px 0;
+  }
+  .tl-track::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+    background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+    opacity: 0.5;
+  }
+  .tl-item {
+    display: grid; grid-template-columns: 1fr 80px 1fr; gap: 30px;
+    margin-bottom: 80px; position: relative;
+  }
+  .tl-item:nth-child(odd) .tl-card { text-align: right; }
+  .tl-item:nth-child(even) .tl-card { grid-column: 3; text-align: left; }
+  .tl-item:nth-child(even) .tl-spacer { grid-column: 1; }
+  .tl-card {
+    padding: 32px;
+    background: linear-gradient(180deg, rgba(245,237,224,0.05), rgba(245,237,224,0.01));
+    border: 1px solid var(--line); border-radius: 18px;
+    backdrop-filter: blur(20px);
+    transition: all 0.4s ease;
+  }
+  .tl-card:hover { transform: translateY(-4px); border-color: rgba(201,165,91,0.4); }
+  .tl-card .yr { font-family: var(--f-script); font-size: 56px; color: var(--gold); line-height: 1; margin-bottom: 12px; }
+  .tl-card h4 { font-family: var(--f-display); font-size: 24px; margin-bottom: 8px; }
+  .tl-card p { font-size: 14px; }
+  .tl-dot {
+    position: absolute; left: 50%; top: 36px; transform: translateX(-50%);
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--gold); box-shadow: 0 0 0 6px var(--navy-ink), 0 0 0 7px var(--gold);
+    z-index: 2;
+  }
+
+  /* CHEF */
+  .chef { position: relative; padding-top: 0; }
+  .chef-grid { display: grid; grid-template-columns: 0.9fr 1fr; gap: 80px; align-items: center; }
+  .chef-img { position: relative; height: 720px; border-radius: 20px; overflow: hidden; }
+  .chef-img img { width:100%; height:100%; object-fit: cover; }
+  .chef-img::after { content:""; position:absolute; inset:0; background: linear-gradient(180deg, transparent 50%, rgba(2,24,39,0.7) 100%); }
+  .chef-img .sig {
+    position: absolute; bottom: 36px; left: 36px; right: 36px; z-index: 2;
+    color: var(--ivory);
+  }
+  .chef-img .sig .nm { font-family: var(--f-script); color: var(--gold); font-size: 56px; line-height: 1; }
+  .chef-img .sig .ttl { font-family: var(--f-display); font-size: 24px; margin-top: 6px; }
+  .chef-img .sig .role { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,237,224,0.7); margin-top: 8px; }
+
+  .chef-text h2 { margin-bottom: 24px; }
+  .chef-text h2 .script { display:block; font-size: 0.7em; }
+  .chef-text p { margin-bottom: 16px; }
+
+  .chef-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 32px; }
+  .chef-fact {
+    padding: 20px;
+    background: linear-gradient(180deg, rgba(245,237,224,0.04), rgba(245,237,224,0.01));
+    border: 1px solid var(--line); border-radius: 14px;
+  }
+  .chef-fact .l { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  .chef-fact .v { font-family: var(--f-display); font-size: 22px; color: var(--ivory); }
+
+  /* VALUES */
+  .values { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-ink) 100%); position: relative; overflow: hidden; }
+  .val-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .val-card {
+    padding: 40px 32px; border-radius: 20px;
+    background: linear-gradient(180deg, rgba(245,237,224,0.04), rgba(245,237,224,0.01));
+    border: 1px solid var(--line);
+    position: relative; overflow: hidden;
+    transition: all 0.5s ease;
+  }
+  .val-card::before {
+    content:""; position: absolute; top: -60%; right: -40%;
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(201,165,91,0.2), transparent 70%);
+    opacity: 0; transition: opacity 0.5s; pointer-events: none;
+  }
+  .val-card:hover { transform: translateY(-6px); border-color: rgba(201,165,91,0.4); }
+  .val-card:hover::before { opacity: 1; }
+  .val-card .num { font-family: var(--f-script); font-size: 64px; color: var(--gold); line-height: 1; margin-bottom: 14px; }
+  .val-card h3 { font-family: var(--f-display); font-size: 28px; margin-bottom: 12px; }
+  .val-card p { font-size: 14px; }
+  .val-card .seal {
+    position: absolute; bottom: 24px; right: 24px;
+    width: 60px; height: 60px; opacity: 0.4;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23c9a55b' stroke-width='0.6'><circle cx='30' cy='30' r='28'/><circle cx='30' cy='30' r='22'/><circle cx='30' cy='30' r='16'/><circle cx='30' cy='30' r='10'/></svg>") center/contain no-repeat;
+  }
+
+  /* INTERIOR SHOWCASE */
+  .interior { position: relative; }
+  .int-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 280px 280px; gap: 16px; }
+  .int-grid .imgframe.tall { grid-row: span 2; }
+  .int-grid .imgframe.wide { grid-column: span 2; }
+  .int-grid .caption-strip {
+    grid-column: span 3; padding-top: 30px; display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid var(--line);
+  }
+  .int-grid .caption-strip .l { font-family: var(--f-display); font-size: 22px; }
+  .int-grid .caption-strip .l em { font-family: var(--f-script); color: var(--gold); font-style: normal; margin-right: 6px; }
+
+  /* PRESS */
+  .press {
+    background: var(--navy-ink); padding: 80px 56px;
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .press-grid { display: grid; grid-template-columns: 1fr 3fr; gap: 60px; align-items: center; max-width: 1400px; margin: 0 auto; }
+  .press-grid .label { font-size: 11px; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold); }
+  .press-logos { display: flex; justify-content: space-between; align-items: center; gap: 40px; }
+  .press-logos .logo {
+    font-family: var(--f-display); font-size: 22px; color: var(--ivory); opacity: 0.7;
+    text-align: center; letter-spacing: 0.04em;
+  }
+  .press-logos .logo small { display: block; font-size: 9px; letter-spacing: 0.3em; color: var(--gold); margin-top: 4px; font-family: var(--f-body); }
+
+  @media (max-width: 1100px) {
+    .ph-grid, .chef-grid { grid-template-columns: 1fr; gap: 60px; }
+    .val-grid { grid-template-columns: 1fr 1fr; }
+    .int-grid { grid-template-columns: 1fr 1fr; grid-template-rows: 240px 240px 240px; }
+    .int-grid .imgframe.tall { grid-row: auto; }
+    .int-grid .imgframe.wide { grid-column: span 2; }
+    .int-grid .caption-strip { grid-column: span 2; }
+    .press-logos { flex-wrap: wrap; justify-content: flex-start; gap: 30px; }
+    .tl-track::before { left: 24px; }
+    .tl-item { grid-template-columns: 60px 1fr; gap: 20px; }
+    .tl-item:nth-child(odd) .tl-card, .tl-item:nth-child(even) .tl-card { grid-column: 2; text-align: left; }
+    .tl-item:nth-child(even) .tl-spacer { display:none; }
+    .tl-dot { left: 24px; }
+  }
+  @media (max-width: 700px) {
+    .val-grid { grid-template-columns: 1fr; }
+    .chef-facts { grid-template-columns: 1fr; }
+    .int-grid { grid-template-columns: 1fr; grid-template-rows: repeat(4, 220px); }
+    .int-grid .imgframe.wide { grid-column: auto; }
+    .int-grid .caption-strip { grid-column: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="02 About">
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.png" alt="Monks">
+    </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" class="active">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="catering.html">Catering</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="btn btn-solid">Reserve <span class="arrow"></span></a>
+</nav>
+
+<!-- ============= PAGE HERO ============= -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-inner">
+    <div class="crumbs reveal"><a href="index.html">Home</a> · About</div>
+    <h1 class="reveal delay-1"><span class="script">Our</span>Story</h1>
+    <p class="lead reveal delay-2">From a single basement kitchen in Brooklyn to a thirty-eight seat dining room in SoHo — eleven years of cooking with two tongues, and one very quiet ambition.</p>
+  </div>
+</section>
+
+<!-- ============= PHILOSOPHY ============= -->
+<section class="section philosophy">
+  <div class="philosophy-pattern pattern-mandala"></div>
+  <div class="container">
+    <div class="ph-grid">
+      <div class="ph-imgs reveal">
+        <div class="imgframe a"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1000&q=80" alt=""></div>
+        <div class="imgframe b"><img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900&q=80" alt=""></div>
+        <div class="label"><em>est.</em> Two Thousand Fourteen</div>
+      </div>
+      <div class="ph-text reveal delay-1">
+        <div class="eyebrow left">Our Philosophy</div>
+        <h2 class="display-2" style="margin: 16px 0 22px;"><span class="script">Cooking</span> with two tongues.</h2>
+        <p>Monks began as an argument over a single dish of dal. One of us — born in Lucknow — insisted it could only be made the way our grandmother made it. The other — raised in Vermont — wanted to know what it would taste like if we cooked it like a French velouté.</p>
+        <p>Neither of us won. We opened a restaurant instead.</p>
+        <div class="meta-quote">"We are not Indian food, and we are not American food. We are the half-second of silence in between — when the flavor lands, and you forget which side of the ocean you were born on."</div>
+        <p>Eleven years later, our kitchen still cooks in two voices. The result is not a fusion in the marketing sense, but in the older, quieter sense of the word — a thing that has been melted, slowly, into a single substance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TIMELINE ============= -->
+<section class="section timeline">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="eyebrow">Eleven Years, In Quiet Order</div>
+      <h2 class="display-2"><span class="script">A</span>Slow Journey</h2>
+      <div class="divider-ornament" style="margin-top: 20px;"><span class="line"></span><span class="lotus"></span><span class="line"></span></div>
+    </div>
+
+    <div class="tl-track">
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2014</div>
+          <h4>A Basement in Bushwick</h4>
+          <p>Twelve seats, one borrowed range, and a single menu hand-written on a chalkboard. We seated forty-eight guests in our first month — and turned away two hundred.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2016</div>
+          <h4>The Times Discovers Us</h4>
+          <p>A two-star review from the New York Times — written in the voice of a critic who had clearly come back three times before he wrote it. The line outside lasted nine months.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2019</div>
+          <h4>The Move to Mercer Street</h4>
+          <p>We close in February. In November, we open the doors of a 1902 cast-iron loft in SoHo — thirty-eight seats, a brass-counter bar, and an open hearth in the heart of the room.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2022</div>
+          <h4>The Spice Room</h4>
+          <p>We build a temperature-controlled spice room and begin sourcing single-estate cardamom, pepper, and saffron directly from growers in Kerala, Coorg, and Kashmir.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2024</div>
+          <h4>A Third Star</h4>
+          <p>Pete Wells returns — and writes the line we will quote, quietly, to the kitchen for the rest of our lives. We add a single new seat in the corner: the chef's table.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-card">
+          <div class="yr">2026</div>
+          <h4>Eleven Years, Still Listening</h4>
+          <p>A new tasting menu, written for the eleventh year. The hearth still burns. The grandmothers still win most arguments. We are quietly busy.</p>
+        </div>
+        <div class="tl-dot"></div>
+        <div class="tl-spacer"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CHEF ============= -->
+<section class="section chef">
+  <div class="container">
+    <div class="chef-grid">
+      <div class="chef-img reveal">
+        <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1200&q=80" alt="Chef Arjun Vir">
+        <div class="sig">
+          <div class="nm">Arjun Vir</div>
+          <div class="ttl">Executive Chef &amp; Co-Founder</div>
+          <div class="role">Lucknow → Le Bernardin → Mercer Street</div>
+        </div>
+      </div>
+      <div class="chef-text reveal delay-1">
+        <div class="eyebrow left">The Chef</div>
+        <h2 class="display-2"><span class="script">Meet</span>Arjun Vir.</h2>
+        <p>Arjun cooked his first meal at eleven — a dish of his grandmother's dal that he refused to let anyone help him stir. He trained at the Institute of Hotel Management in Lucknow, spent four years in the kitchens of the Oberoi in Delhi, and another six in New York under Eric Ripert at Le Bernardin.</p>
+        <p>He opened Monks in 2014 with the simple ambition of cooking the food he ate as a child, in the discipline of the kitchens he trained in as an adult. Eleven years on, he still works the pass six nights a week.</p>
+        <div class="chef-facts">
+          <div class="chef-fact"><div class="l">Trained At</div><div class="v">Oberoi · Le Bernardin</div></div>
+          <div class="chef-fact"><div class="l">Years Cooking</div><div class="v">Twenty-three</div></div>
+          <div class="chef-fact"><div class="l">Recognition</div><div class="v">NYT 3★ · Eater Top 10</div></div>
+          <div class="chef-fact"><div class="l">Always In Reach</div><div class="v">Black Cardamom &amp; Salt</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= VALUES ============= -->
+<section class="section values">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="eyebrow">What We Hold To</div>
+      <h2 class="display-2"><span class="script">Four</span>Quiet Principles</h2>
+      <p>Monks has no mission statement. We do, however, have four small rules we have not broken since the year we opened.</p>
+    </div>
+    <div class="val-grid">
+      <article class="val-card reveal">
+        <div class="num">i.</div>
+        <h3>The Hand Before the Machine</h3>
+        <p>Every spice in our kitchen is ground by hand on the morning of service. We own no industrial grinder. We never will.</p>
+        <div class="seal"></div>
+      </article>
+      <article class="val-card reveal delay-1">
+        <div class="num">ii.</div>
+        <h3>The Grandmother Has Final Say</h3>
+        <p>If we cannot defend a dish to the grandmothers who first taught us to cook it, the dish does not leave the kitchen. It is the only review that frightens us.</p>
+        <div class="seal"></div>
+      </article>
+      <article class="val-card reveal delay-2">
+        <div class="num">iii.</div>
+        <h3>Service is a Slow Verb</h3>
+        <p>We will never rush a table. We will never seat more than thirty-eight. We will never replace warmth with efficiency.</p>
+        <div class="seal"></div>
+      </article>
+      <article class="val-card reveal">
+        <div class="num">iv.</div>
+        <h3>The Last Course is the Conversation</h3>
+        <p>The kitchen is not the point of the room. It is the kindling. The point of the room is what is said across the table once the food has arrived.</p>
+        <div class="seal"></div>
+      </article>
+      <article class="val-card reveal delay-1">
+        <div class="num">v.</div>
+        <h3>The Hearth Before the Headline</h3>
+        <p>We have turned down four television offers, one cookbook deal, and a chain expansion. The hearth still burns at five p.m. each evening.</p>
+        <div class="seal"></div>
+      </article>
+      <article class="val-card reveal delay-2">
+        <div class="num">vi.</div>
+        <h3>Memory is the Best Ingredient</h3>
+        <p>Every plate is built first from a memory — somebody's, somewhere — and only then from a recipe. Without the first, the second is just chemistry.</p>
+        <div class="seal"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============= INTERIOR ============= -->
+<section class="section interior">
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="eyebrow">Inside the House</div>
+      <h2 class="display-2"><span class="script">A</span>1902 Cast Iron Loft.</h2>
+      <p>Thirty-eight seats, a brass-counter bar, an open hearth, and a single window that looks out onto Mercer Street.</p>
+    </div>
+    <div class="int-grid">
+      <div class="imgframe tall reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&q=80" alt=""></div>
+      <div class="imgframe reveal delay-1"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt=""></div>
+      <div class="imgframe reveal delay-2"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=900&q=80" alt=""></div>
+      <div class="imgframe wide reveal"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1400&q=80" alt=""></div>
+      <div class="caption-strip">
+        <div class="l"><em>The</em>Dining Room</div>
+        <div style="font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);">118 Mercer Street · SoHo, NY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PRESS ============= -->
+<section class="press">
+  <div class="press-grid">
+    <div>
+      <div class="label">As Seen In</div>
+    </div>
+    <div class="press-logos">
+      <div class="logo">The New York Times<small>★ ★ ★</small></div>
+      <div class="logo">Eater NY<small>Top 10 · 2025</small></div>
+      <div class="logo">Bon Appétit<small>Hot List</small></div>
+      <div class="logo">Food &amp; Wine<small>Best 50</small></div>
+      <div class="logo">Resy<small>Hardest Tables</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CTA ============= -->
+<section class="section reserve" style="background: linear-gradient(180deg, var(--navy-ink), var(--navy));">
+  <div class="reserve-inner" style="text-align:center; max-width: 800px; margin: 0 auto;">
+    <div class="eyebrow reveal" style="justify-content:center">Join Us For Dinner</div>
+    <h2 class="display-2 reveal delay-1" style="margin: 20px 0;"><span class="script">Set</span>a table for the evening.</h2>
+    <p class="reveal delay-2">Tasting menus seat at six and nine. The bar runs from five until close.</p>
+    <div class="reveal delay-3" style="margin-top: 36px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;">
+      <a href="contact.html" class="btn btn-solid">Reserve a Table <span class="arrow"></span></a>
+      <a href="menu.html" class="btn">View The Menu <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">
+          <img src="assets/logo.png" alt="">
+          </div>
+        <p class="tag">A thirty-eight seat dining room where the embered soul of an Indian kitchen meets the precise hand of American fine dining.</p>
+        <div class="socials" style="margin-top: 26px;">
+          <a aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          <a aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 4 14 14m0 0L6 4h4l5 6 5-6h2zM6 20l6-7"/></svg></a>
+          <a aria-label="Pinterest"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 7v10m-2-4 2 4 2-8"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a>118 Mercer Street</a></li>
+          <li><a>SoHo, New York 10012</a></li>
+          <li><a>+1 (212) 555 — 0140</a></li>
+          <li><a>tables@themonks.nyc</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li><a>Tuesday — Thursday · 5:00 PM — 11:00 PM</a></li>
+          <li><a>Friday — Saturday · 5:00 PM — 12:00 AM</a></li>
+          <li><a>Sunday · 5:00 PM — 10:30 PM</a></li>
+          <li><a>Monday · Closed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="catering.html">Private Catering</a></li>
+          <li><a href="contact.html">Reservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>© 2026 MONKS · INDIAN FUSION · NEW YORK</div>
+      <div>CRAFTED WITH RESPECT FOR FIRE, SALT &amp; SPICE</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+</body>
+</html>

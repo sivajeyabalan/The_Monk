@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monks — Gallery</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  /* PAGE HERO */
+  .page-hero {
+    position: relative; min-height: 70vh; padding: 200px 56px 90px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(2,24,39,0.5), rgba(2,24,39,0.95)),
+      url("https://images.unsplash.com/photo-1559339352-11d035aa65de?w=2200&q=80") center/cover no-repeat;
+  }
+  .page-hero-pattern {
+    position: absolute; inset: 0; opacity: 0.18; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><g fill='none' stroke='%23c9a55b' stroke-width='0.6' opacity='0.6'><circle cx='300' cy='300' r='280'/><circle cx='300' cy='300' r='220'/><circle cx='300' cy='300' r='160'/><circle cx='300' cy='300' r='100'/><circle cx='300' cy='300' r='40'/></g></svg>");
+    background-position: 90% center; background-repeat: no-repeat; background-size: 700px;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .crumbs { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .crumbs a { color: rgba(245,237,224,0.6); }
+  .page-hero h1 {
+    font-family: var(--f-display); font-weight: 300;
+    font-size: clamp(56px, 10vw, 160px); line-height: 0.92; letter-spacing: -0.02em;
+  }
+  .page-hero h1 .script { display: block; color: var(--gold); font-size: 0.45em; margin-bottom: -8px; }
+  .page-hero .lead { max-width: 600px; margin-top: 30px; font-size: 18px; }
+
+  /* FILTERS */
+  .filters {
+    padding: 30px 56px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--navy-ink); position: sticky; top: 78px; z-index: 50;
+    backdrop-filter: blur(20px);
+  }
+  .filters-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between; gap: 30px; flex-wrap: wrap;
+  }
+  .filter-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+  .filter-tabs button {
+    padding: 10px 22px; border-radius: 999px; border: 1px solid var(--line);
+    background: transparent; cursor: pointer;
+    font-family: var(--f-body); font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(245,237,224,0.7); transition: all 0.3s;
+  }
+  .filter-tabs button:hover { color: var(--gold); border-color: var(--gold); }
+  .filter-tabs button.active { background: linear-gradient(135deg, var(--gold), var(--copper)); color: var(--navy-ink); border-color: transparent; }
+  .filter-count { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(245,237,224,0.5); }
+  .filter-count strong { color: var(--gold); font-weight: 400; font-family: var(--f-display); font-size: 18px; margin-right: 8px; }
+
+  /* MASONRY */
+  .masonry {
+    padding: 70px 56px; position: relative;
+    column-count: 3; column-gap: 20px;
+  }
+  .masonry::before {
+    content:""; position: absolute; inset: 0; pointer-events: none; opacity: 0.04;
+  }
+  .gitem {
+    break-inside: avoid; margin-bottom: 20px;
+    position: relative; border-radius: 16px; overflow: hidden;
+    cursor: pointer; display: block;
+    background: var(--navy-2);
+  }
+  .gitem img { width: 100%; height: auto; display: block; transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .gitem:hover img { transform: scale(1.08); }
+  .gitem .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 40%, rgba(2,24,39,0.85) 100%);
+    opacity: 0; transition: opacity 0.4s ease;
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 26px;
+  }
+  .gitem:hover .overlay { opacity: 1; }
+  .gitem .cat { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .gitem .ttl { font-family: var(--f-display); font-size: 22px; color: var(--ivory); }
+  .gitem .corner {
+    position: absolute; top: 16px; right: 16px; z-index: 2;
+    width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(2, 24, 39, 0.7); backdrop-filter: blur(8px);
+    border: 1px solid var(--gold); color: var(--gold);
+    display: grid; place-items: center;
+    opacity: 0; transform: translateY(-8px); transition: all 0.4s;
+  }
+  .gitem:hover .corner { opacity: 1; transform: none; }
+
+  /* DECORATIVE PATTERN BAND */
+  .pattern-band {
+    height: 80px; background: var(--navy-ink);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='80' viewBox='0 0 160 80'><g fill='none' stroke='%23c9a55b' stroke-width='0.6' opacity='0.4'><path d='M0 40 Q 20 10 40 40 T 80 40 T 120 40 T 160 40' /><path d='M0 40 Q 20 70 40 40 T 80 40 T 120 40 T 160 40' /><circle cx='40' cy='40' r='3'/><circle cx='80' cy='40' r='3'/><circle cx='120' cy='40' r='3'/></g></svg>");
+    background-repeat: repeat-x; background-position: center;
+  }
+
+  /* LIGHTBOX */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(2, 18, 30, 0.95); backdrop-filter: blur(20px);
+    display: none; align-items: center; justify-content: center;
+    padding: 60px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox .frame {
+    max-width: 1200px; max-height: 100%; position: relative;
+    border-radius: 20px; overflow: hidden; border: 1px solid var(--line);
+  }
+  .lightbox img { max-width: 100%; max-height: 80vh; display: block; }
+  .lightbox .info { padding: 24px 32px; background: var(--navy-ink); border-top: 1px solid var(--line); }
+  .lightbox .info .cat { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 6px; }
+  .lightbox .info .ttl { font-family: var(--f-display); font-size: 28px; color: var(--ivory); }
+  .lightbox .close {
+    position: absolute; top: 30px; right: 30px;
+    width: 50px; height: 50px; border-radius: 50%; cursor: pointer;
+    background: rgba(2, 24, 39, 0.7); border: 1px solid var(--gold); color: var(--gold);
+    display: grid; place-items: center; font-size: 22px;
+  }
+
+  /* VIDEO-LIKE SHOWCASE */
+  .showcase {
+    padding: 100px 56px;
+    background: linear-gradient(180deg, var(--navy-ink) 0%, var(--navy) 100%);
+    position: relative; overflow: hidden;
+  }
+  .showcase::before {
+    content:""; position: absolute; inset: 0; opacity: 0.08;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%23c9a55b' stroke-width='0.5'><circle cx='120' cy='120' r='100'/><circle cx='120' cy='120' r='70'/><circle cx='120' cy='120' r='40'/></g></svg>");
+  }
+  .showcase-inner {
+    max-width: 1400px; margin: 0 auto; position: relative;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+  }
+  .showcase-img {
+    aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden;
+    position: relative; box-shadow: var(--shadow-lux);
+  }
+  .showcase-img img { width: 100%; height: 100%; object-fit: cover; }
+  .showcase-img .play {
+    position: absolute; inset: 0; display: grid; place-items: center;
+  }
+  .showcase-img .play .ring {
+    width: 110px; height: 110px; border-radius: 50%;
+    background: rgba(2,24,39,0.5); backdrop-filter: blur(10px);
+    border: 1px solid var(--gold); display: grid; place-items: center;
+    color: var(--gold); font-family: var(--f-display); font-size: 22px;
+    transition: all 0.4s; cursor: pointer;
+  }
+  .showcase-img:hover .ring { transform: scale(1.08); background: var(--gold); color: var(--navy-ink); }
+  .showcase h2 .script { display:block; color: var(--gold); font-size: 0.7em; }
+
+  /* IG STRIP */
+  .ig-strip {
+    padding: 80px 56px; position: relative;
+  }
+  .ig-strip .head { text-align: center; margin-bottom: 50px; }
+  .ig-strip .grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .ig-strip .grid .imgframe { aspect-ratio: 1; }
+
+  @media (max-width: 1100px) {
+    .masonry { column-count: 2; }
+    .showcase-inner { grid-template-columns: 1fr; }
+    .filters { position: static; }
+    .ig-strip .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .masonry { column-count: 1; padding: 50px 24px; }
+    .filters { padding: 22px 24px; }
+    .ig-strip .grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" data-screen-label="04 Gallery">
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.png" alt="Monks">
+    </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html" class="active">Gallery</a>
+    <a href="catering.html">Catering</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="btn btn-solid">Reserve <span class="arrow"></span></a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-inner">
+    <div class="crumbs reveal"><a href="index.html">Home</a> · Gallery</div>
+    <h1 class="reveal delay-1"><span class="script">A</span>Gallery</h1>
+    <p class="lead reveal delay-2">A scrapbook of plates, rooms, hands, and evenings. Photographed by Daniyal Khan over eleven quiet years.</p>
+  </div>
+</section>
+
+<!-- FILTERS -->
+<section class="filters">
+  <div class="filters-inner">
+    <div class="filter-tabs">
+      <button data-filter="all" class="active">All</button>
+      <button data-filter="food">Cuisine</button>
+      <button data-filter="interior">Interiors</button>
+      <button data-filter="ambience">Ambience</button>
+      <button data-filter="events">Events &amp; Evenings</button>
+      <button data-filter="kitchen">The Kitchen</button>
+    </div>
+    <div class="filter-count"><strong id="count">36</strong>Frames</div>
+  </div>
+</section>
+
+<!-- MASONRY -->
+<section class="masonry" id="masonry">
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine · Plate 04</div><div class="ttl">Saffron Lamb Shank</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="interior">
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Dining Room</div><div class="ttl">The Hearth at Six</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine · Plate 01</div><div class="ttl">Tandoori Quail</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="ambience">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Ambience</div><div class="ttl">Mercer at Nightfall</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="kitchen">
+    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">The Kitchen</div><div class="ttl">Chef Arjun at The Pass</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine · Plate 09</div><div class="ttl">Damascena Rose Kulfi</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="ambience">
+    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">The Bar</div><div class="ttl">Brass Counter, Cardamom Negroni</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="kitchen">
+    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">The Pass</div><div class="ttl">A Quiet Plating</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine</div><div class="ttl">Heirloom Beet Chaat</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="events">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Events</div><div class="ttl">An Anniversary, Table 4</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="kitchen">
+    <img src="https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">The Spice Room</div><div class="ttl">42 Heirloom Spices</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine</div><div class="ttl">Hand-Rolled Kulcha</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="ambience">
+    <img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">The Tandoor</div><div class="ttl">Coal at Nine</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine · Plate 06</div><div class="ttl">Hyderabadi Dum Biryani</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="interior">
+    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Interior</div><div class="ttl">The Bar Light</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="events">
+    <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Events</div><div class="ttl">A Birthday in Brass</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="food">
+    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Cuisine · Plate 08</div><div class="ttl">Gulab Jamun Soufflé</div></div>
+  </a>
+
+  <a class="gitem reveal" data-cat="interior">
+    <img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=900&q=80" alt="">
+    <div class="corner">+</div>
+    <div class="overlay"><div class="cat">Interior</div><div class="ttl">The Chef's Counter</div></div>
+  </a>
+
+</section>
+
+<!-- PATTERN BAND -->
+<div class="pattern-band"></div>
+
+<!-- SHOWCASE -->
+<section class="showcase">
+  <div class="showcase-inner">
+    <div class="showcase-img reveal">
+      <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400&q=80" alt="">
+      <div class="play"><div class="ring">Play</div></div>
+    </div>
+    <div class="reveal delay-1">
+      <div class="eyebrow left">A Film</div>
+      <h2 class="display-2"><span class="script">Eleven Years,</span>in seven minutes.</h2>
+      <p style="margin: 22px 0 28px;">A short film by Daniyal Khan, documenting a single Friday evening in our kitchen — from the first match struck at four-thirty, to the last guest leaving at one in the morning.</p>
+      <a class="btn">Watch The Film <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- IG STRIP -->
+<section class="ig-strip">
+  <div class="head reveal">
+    <div class="eyebrow">@themonks · Instagram</div>
+    <h2 class="display-2" style="margin-top: 12px;"><span class="script">Tagged</span>by our guests.</h2>
+  </div>
+  <div class="grid">
+    <div class="imgframe reveal"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80" alt=""></div>
+    <div class="imgframe reveal delay-1"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80" alt=""></div>
+    <div class="imgframe reveal delay-2"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=80" alt=""></div>
+    <div class="imgframe reveal delay-3"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt=""></div>
+    <div class="imgframe reveal"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt=""></div>
+    <div class="imgframe reveal delay-1"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80" alt=""></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="frame">
+    <img src="" alt="" id="lb-img">
+    <div class="info">
+      <div class="cat" id="lb-cat"></div>
+      <div class="ttl" id="lb-ttl"></div>
+    </div>
+  </div>
+  <div class="close" id="lb-close">×</div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">
+          <img src="assets/logo.png" alt="">
+          </div>
+        <p class="tag">A thirty-eight seat dining room where the embered soul of an Indian kitchen meets the precise hand of American fine dining.</p>
+        <div class="socials" style="margin-top: 26px;">
+          <a aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          <a aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 4 14 14m0 0L6 4h4l5 6 5-6h2zM6 20l6-7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a>118 Mercer Street</a></li>
+          <li><a>SoHo, New York 10012</a></li>
+          <li><a>+1 (212) 555 — 0140</a></li>
+          <li><a>tables@themonks.nyc</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li><a>Tuesday — Thursday · 5:00 PM — 11:00 PM</a></li>
+          <li><a>Friday — Saturday · 5:00 PM — 12:00 AM</a></li>
+          <li><a>Sunday · 5:00 PM — 10:30 PM</a></li>
+          <li><a>Monday · Closed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="catering.html">Private Catering</a></li>
+          <li><a href="contact.html">Reservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>© 2026 MONKS · INDIAN FUSION · NEW YORK</div>
+      <div>CRAFTED WITH RESPECT FOR FIRE, SALT &amp; SPICE</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+<script>
+  // Filters
+  const buttons = document.querySelectorAll('.filter-tabs button');
+  const items = document.querySelectorAll('.gitem');
+  const countEl = document.getElementById('count');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    const f = b.dataset.filter;
+    let n = 0;
+    items.forEach(it => {
+      const show = f === 'all' || it.dataset.cat === f;
+      it.style.display = show ? '' : 'none';
+      if (show) n++;
+    });
+    countEl.textContent = String(n);
+  }));
+  countEl.textContent = String(items.length);
+
+  // Lightbox
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  const lbCat = document.getElementById('lb-cat');
+  const lbTtl = document.getElementById('lb-ttl');
+  items.forEach(it => it.addEventListener('click', (e) => {
+    e.preventDefault();
+    lbImg.src = it.querySelector('img').src;
+    lbCat.textContent = it.querySelector('.cat').textContent;
+    lbTtl.textContent = it.querySelector('.ttl').textContent;
+    lb.classList.add('open');
+  }));
+  document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+  lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

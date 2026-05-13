@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monks — Menu</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  /* PAGE HERO */
+  .page-hero {
+    position: relative; min-height: 70vh; padding: 200px 56px 90px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(2,24,39,0.5), rgba(2,24,39,0.95)),
+      url("https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=2200&q=80") center/cover no-repeat;
+  }
+  .page-hero-pattern {
+    position: absolute; inset: 0; opacity: 0.18; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><g fill='none' stroke='%23c9a55b' stroke-width='0.6' opacity='0.6'><circle cx='300' cy='300' r='280'/><circle cx='300' cy='300' r='220'/><circle cx='300' cy='300' r='160'/><circle cx='300' cy='300' r='100'/><circle cx='300' cy='300' r='40'/></g></svg>");
+    background-position: 90% center; background-repeat: no-repeat; background-size: 700px;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .crumbs { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .crumbs a { color: rgba(245,237,224,0.6); }
+  .page-hero h1 {
+    font-family: var(--f-display); font-weight: 300;
+    font-size: clamp(56px, 10vw, 160px); line-height: 0.92; letter-spacing: -0.02em;
+  }
+  .page-hero h1 .script { display: block; color: var(--gold); font-size: 0.45em; margin-bottom: -8px; }
+  .page-hero .lead { max-width: 600px; margin-top: 30px; font-size: 18px; }
+
+  /* TASTING BANNER */
+  .tasting {
+    background: linear-gradient(135deg, rgba(201,165,91,0.12), rgba(184,115,51,0.05));
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 50px 56px; position: relative; overflow: hidden;
+  }
+  .tasting::before {
+    content:""; position: absolute; inset: 0; opacity: 0.12;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'><g fill='none' stroke='%23c9a55b' stroke-width='0.4'><path d='M100 10 L190 100 L100 190 L10 100 Z'/><circle cx='100' cy='100' r='45'/></g></svg>");
+    background-size: 200px;
+  }
+  .tasting-inner {
+    position: relative; max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 40px; align-items: center;
+  }
+  .tasting .col h4 { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .tasting .col .v { font-family: var(--f-display); font-size: 22px; color: var(--ivory); font-weight: 400; }
+  .tasting .col .s { font-family: var(--f-script); font-size: 22px; color: var(--gold); }
+
+  /* CATEGORY NAV */
+  .cat-nav {
+    position: sticky; top: 78px; z-index: 50;
+    padding: 22px 56px;
+    background: rgba(2, 24, 39, 0.92);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  .cat-nav-inner {
+    max-width: 1400px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+  }
+  .cat-nav a {
+    padding: 10px 22px; border-radius: 999px; border: 1px solid transparent;
+    font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(245,237,224,0.7); transition: all 0.3s ease;
+  }
+  .cat-nav a:hover { color: var(--gold); }
+  .cat-nav a.active { color: var(--navy-ink); background: linear-gradient(135deg, var(--gold), var(--copper)); }
+
+  /* MENU SECTION */
+  .menu-sec {
+    padding: 100px 56px; position: relative; overflow: hidden;
+  }
+  .menu-sec:nth-child(even) { background: var(--navy-ink); }
+  .menu-sec .bg-pattern {
+    position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  }
+  .menu-head {
+    max-width: 1400px; margin: 0 auto 70px;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 40px;
+  }
+  .menu-head .line { height: 1px; background: linear-gradient(90deg, transparent, var(--gold)); opacity: 0.5; }
+  .menu-head .line.r { background: linear-gradient(90deg, var(--gold), transparent); }
+  .menu-head .title { text-align: center; }
+  .menu-head .title .eyebrow { justify-content: center; margin-bottom: 12px; }
+  .menu-head .title h2 { font-size: clamp(36px, 5vw, 64px); }
+  .menu-head .title h2 .script { color: var(--gold); margin-right: 14px; }
+  .menu-head .title .sub { font-size: 13px; color: rgba(245,237,224,0.55); margin-top: 10px; letter-spacing: 0.2em; }
+
+  .menu-grid {
+    max-width: 1400px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px 60px;
+  }
+  .m-item {
+    display: grid; grid-template-columns: 110px 1fr; gap: 22px;
+    padding: 6px 0; position: relative;
+    transition: transform 0.4s ease;
+  }
+  .m-item:hover { transform: translateX(8px); }
+  .m-item .thumb {
+    width: 110px; height: 110px; border-radius: 14px; overflow: hidden;
+    background: var(--navy-2); position: relative;
+  }
+  .m-item .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+  .m-item:hover .thumb img { transform: scale(1.1); }
+  .m-item .top { display: flex; align-items: baseline; gap: 14px; margin-bottom: 6px; }
+  .m-item .top h3 { font-family: var(--f-display); font-size: 22px; color: var(--ivory); font-weight: 400; }
+  .m-item .top .dots { flex: 1; border-bottom: 1px dotted rgba(201,165,91,0.4); transform: translateY(-4px); min-width: 30px; }
+  .m-item .top .price { font-family: var(--f-display); font-size: 22px; color: var(--gold); white-space: nowrap; }
+  .m-item .desc { font-size: 13px; line-height: 1.6; color: rgba(245,237,224,0.65); margin-bottom: 10px; }
+  .m-item .meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .m-item .meta .tag {
+    font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase;
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+    color: rgba(245,237,224,0.65);
+  }
+  .m-item .meta .tag.veg { color: #8fbc8f; border-color: rgba(143,188,143,0.4); }
+  .m-item .meta .tag.spice { color: var(--copper-soft); border-color: rgba(201,138,85,0.4); }
+  .m-item .meta .tag.signature { color: var(--gold); border-color: var(--gold); }
+
+  .m-feature {
+    grid-column: span 2;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 0;
+    background: linear-gradient(180deg, rgba(245,237,224,0.05), rgba(245,237,224,0.01));
+    border: 1px solid var(--line); border-radius: 24px; overflow: hidden;
+    margin-top: 20px;
+  }
+  .m-feature .img { position: relative; min-height: 360px; }
+  .m-feature .img img { position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+  .m-feature .img::after { content:""; position:absolute; inset:0; background: linear-gradient(90deg, transparent 60%, rgba(2,24,39,0.7) 100%); }
+  .m-feature .body { padding: 42px 40px; }
+  .m-feature .body .eyebrow { margin-bottom: 18px; }
+  .m-feature .body h3 { font-family: var(--f-display); font-size: 34px; margin-bottom: 14px; }
+  .m-feature .body p { font-size: 14px; margin-bottom: 22px; }
+  .m-feature .body .price-row { display: flex; align-items: baseline; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .m-feature .body .price-row .p { font-family: var(--f-display); font-size: 32px; color: var(--gold); }
+  .m-feature .body .price-row .pair { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,237,224,0.5); }
+
+  /* LEGEND */
+  .legend {
+    max-width: 1400px; margin: 0 auto; padding: 40px 56px;
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+    border-top: 1px solid var(--line);
+  }
+  .legend .item { display: flex; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(245,237,224,0.6); }
+  .legend .dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  @media (max-width: 1100px) {
+    .menu-grid { grid-template-columns: 1fr; }
+    .m-feature { grid-template-columns: 1fr; }
+    .tasting-inner { grid-template-columns: 1fr 1fr; gap: 30px; }
+    .cat-nav { position: static; }
+  }
+  @media (max-width: 700px) {
+    .tasting-inner { grid-template-columns: 1fr; }
+    .m-item { grid-template-columns: 80px 1fr; gap: 14px; }
+    .m-item .thumb { width: 80px; height: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" data-screen-label="03 Menu">
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.png" alt="Monks">
+    </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="catering.html">Catering</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="contact.html" class="btn btn-solid">Reserve <span class="arrow"></span></a>
+</nav>
+
+<!-- ============= PAGE HERO ============= -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-inner">
+    <div class="crumbs reveal"><a href="index.html">Home</a> · Menu</div>
+    <h1 class="reveal delay-1"><span class="script">The</span>Menu</h1>
+    <p class="lead reveal delay-2">Refreshed every new moon. Below — the kitchen as it stands tonight, divided into the slow procession of an evening at Monks.</p>
+  </div>
+</section>
+
+<!-- ============= TASTING BANNER ============= -->
+<section class="tasting">
+  <div class="tasting-inner">
+    <div class="col">
+      <h4>The Tasting Menu</h4>
+      <div class="v">9 Courses · 2 Hours</div>
+    </div>
+    <div class="col">
+      <h4>Per Guest</h4>
+      <div class="v">$185 <span class="s">/ guest</span></div>
+    </div>
+    <div class="col">
+      <h4>Wine Pairing</h4>
+      <div class="v">$120 <span class="s">/ optional</span></div>
+    </div>
+    <div class="col">
+      <a href="contact.html" class="btn btn-solid">Reserve The Tasting <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CATEGORY NAV ============= -->
+<nav class="cat-nav">
+  <div class="cat-nav-inner">
+    <a href="#starters" class="active">Starters</a>
+    <a href="#mains">Main Course</a>
+    <a href="#fusion">Fusion Specials</a>
+    <a href="#desserts">Desserts</a>
+    <a href="#drinks">Drinks &amp; Pairings</a>
+  </div>
+</nav>
+
+<!-- ============= STARTERS ============= -->
+<section class="menu-sec" id="starters">
+  <div class="bg-pattern pattern-mandala"></div>
+  <div class="menu-head reveal">
+    <div class="line"></div>
+    <div class="title">
+      <div class="eyebrow">Course One · Two · Three</div>
+      <h2><span class="script">Starters</span>&amp; First Courses</h2>
+      <div class="sub">Small plates and amuses · meant to be shared, never rushed</div>
+    </div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="m-feature reveal">
+      <div class="img"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?w=1200&q=80" alt=""></div>
+      <div class="body">
+        <div class="eyebrow left">House Signature</div>
+        <h3>Tandoori Quail, Black Cardamom Glaze</h3>
+        <p>Twelve-hour buttermilk brine, charred over Kashmiri lump-wood, finished with a glaze of black cardamom and Kentucky bourbon. Served with smoked fennel chutney and a single shard of toasted papad.</p>
+        <div class="price-row">
+          <div class="p">$42</div>
+          <div class="pair">Pair · Riesling Kabinett · Mosel '21</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Charred Heirloom Beet Chaat</h3><span class="dots"></span><span class="price">$22</span></div>
+        <p class="desc">Three roasted beets, tamarind-date glaze, hung yogurt, micro coriander, sev brittle.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span><span class="tag spice">Spice · 1</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Burrata, Kasundi &amp; Black Honey</h3><span class="dots"></span><span class="price">$24</span></div>
+        <p class="desc">Hand-stretched burrata, Bengali kasundi mustard oil, wild black honey, charred sourdough.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span><span class="tag spice">Spice · 1</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Soft Shell Crab, Tellicherry Pepper</h3><span class="dots"></span><span class="price">$28</span></div>
+        <p class="desc">Chesapeake soft shell, single-estate Tellicherry crust, curry leaf aioli, lime ash.</p>
+        <div class="meta"><span class="tag signature">Signature</span><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Hearth-Charred Oysters, Coconut Mignonette</h3><span class="dots"></span><span class="price">$26</span></div>
+        <p class="desc">Six Blue Point oysters, kissed by the hearth, coconut-toddy mignonette, fried curry leaf.</p>
+        <div class="meta"><span class="tag spice">Spice · 1</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Kashmiri Lamb Galouti</h3><span class="dots"></span><span class="price">$26</span></div>
+        <p class="desc">Hand-minced lamb, thirty-two-spice masala, saffron oil, warm ulte tawa parotta.</p>
+        <div class="meta"><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1605478392213-7e8d33ec1f99?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Avocado Pani Puri, House Negroni</h3><span class="dots"></span><span class="price">$18</span></div>
+        <p class="desc">Six puris, avocado-mint water, served with a thimble of cardamom negroni.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============= MAINS ============= -->
+<section class="menu-sec" id="mains">
+  <div class="bg-pattern pattern-jali"></div>
+  <div class="menu-head reveal">
+    <div class="line"></div>
+    <div class="title">
+      <div class="eyebrow">Course Four · Five · Six</div>
+      <h2><span class="script">Main</span>Course</h2>
+      <div class="sub">From the hearth, the tandoor, and the slow braise</div>
+    </div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="m-feature reveal">
+      <div class="img"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=1200&q=80" alt=""></div>
+      <div class="body">
+        <div class="eyebrow left">Chef's Choice</div>
+        <h3>Saffron Lamb Shank, Smoked Coconut Foam</h3>
+        <p>Forty-eight hour braise in Kashmiri saffron and bone broth, lifted by a smoked coconut milk foam, and finished with a single sliver of preserved black lime from Iran.</p>
+        <div class="price-row">
+          <div class="p">$48</div>
+          <div class="pair">Pair · Châteauneuf-du-Pape '19</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Hyderabadi Dum Biryani, Lamb</h3><span class="dots"></span><span class="price">$44</span></div>
+        <p class="desc">Aged basmati, three-day marinated lamb, sealed under bread, broken at the table for two.</p>
+        <div class="meta"><span class="tag signature">Signature</span><span class="tag spice">Spice · 3</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Goan Black Crab Curry</h3><span class="dots"></span><span class="price">$38</span></div>
+        <p class="desc">Soft-shell crab, toddy palm vinegar, coconut milk, single-estate Tellicherry pepper.</p>
+        <div class="meta"><span class="tag spice">Spice · 3</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1567620832903-9fc6debc209f?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Tandoori Atlantic Halibut</h3><span class="dots"></span><span class="price">$42</span></div>
+        <p class="desc">Ten-hour mustard-oil marinade, tandoor-charred, kokum butter, micro mustard greens.</p>
+        <div class="meta"><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Charred Cauliflower Steak, Burnt Butter Masala</h3><span class="dots"></span><span class="price">$28</span></div>
+        <p class="desc">Whole roasted cauliflower, burnt-butter cashew masala, smoked yogurt, fenugreek oil.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Butter Chicken, House Reserve</h3><span class="dots"></span><span class="price">$36</span></div>
+        <p class="desc">Heritage chicken, twenty-four hour tandoor smoke, our mother sauce of thirty-six years.</p>
+        <div class="meta"><span class="tag signature">Signature</span><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Dal Makhani, Twenty-Four Hours</h3><span class="dots"></span><span class="price">$24</span></div>
+        <p class="desc">Black urad, sweet cream, slow-rendered ghee, stirred for twenty-four hours over a charcoal fire.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span><span class="tag spice">Spice · 1</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============= FUSION ============= -->
+<section class="menu-sec" id="fusion">
+  <div class="bg-pattern pattern-paisley"></div>
+  <div class="menu-head reveal">
+    <div class="line"></div>
+    <div class="title">
+      <div class="eyebrow">The Quiet Argument</div>
+      <h2><span class="script">Fusion</span>Specials</h2>
+      <div class="sub">Where the kitchen forgets which side of the ocean it was born on</div>
+    </div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Foie Gras Kulcha, Date Chutney</h3><span class="dots"></span><span class="price">$34</span></div>
+        <p class="desc">Hudson Valley foie, warm Amritsari kulcha, aged date chutney, gold leaf.</p>
+        <div class="meta"><span class="tag signature">Signature</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Saffron Risotto, Burnt Garlic Tadka</h3><span class="dots"></span><span class="price">$32</span></div>
+        <p class="desc">Carnaroli rice, Kashmiri saffron, brown butter, tadka of burnt garlic and curry leaf.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Wagyu Seekh, Smoked Marrow</h3><span class="dots"></span><span class="price">$58</span></div>
+        <p class="desc">A5 Wagyu, hand-minced seekh kebab, smoked bone marrow, sherry-cardamom jus.</p>
+        <div class="meta"><span class="tag signature">Signature</span><span class="tag spice">Spice · 2</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Chettinad Duck Confit, Cherry Mostarda</h3><span class="dots"></span><span class="price">$44</span></div>
+        <p class="desc">Hudson Valley duck leg, Chettinad spice cure, sour cherry mostarda, micro mustard.</p>
+        <div class="meta"><span class="tag spice">Spice · 3</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============= DESSERTS ============= -->
+<section class="menu-sec" id="desserts">
+  <div class="bg-pattern pattern-arch"></div>
+  <div class="menu-head reveal">
+    <div class="line"></div>
+    <div class="title">
+      <div class="eyebrow">Course Eight · Nine</div>
+      <h2><span class="script">Desserts</span>&amp; Sweet Coda</h2>
+      <div class="sub">The last quiet movement of the evening</div>
+    </div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="m-feature reveal">
+      <div class="img"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=1200&q=80" alt=""></div>
+      <div class="body">
+        <div class="eyebrow left">A Petal of Rosa Damascena</div>
+        <h3>Damascena Rose Kulfi, Pistachio Brittle</h3>
+        <p>Hand-churned kulfi infused with Damascena rose petals from Bulgaria, set against a brittle of Sicilian pistachio, finished with twenty-four karat gold leaf and a single dried rosebud.</p>
+        <div class="price-row">
+          <div class="p">$26</div>
+          <div class="pair">Pair · Tokaji Aszú · Hungary '17</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Gulab Jamun Soufflé</h3><span class="dots"></span><span class="price">$20</span></div>
+        <p class="desc">Warm cardamom soufflé, rose-syrup gulab jamun centre, saffron crème anglaise.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Coconut, Jaggery &amp; Ash</h3><span class="dots"></span><span class="price">$22</span></div>
+        <p class="desc">Coconut sorbet, burnt sugarcane jaggery caramel, single house-made charcoal tuile.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Mishti Doi Cheesecake</h3><span class="dots"></span><span class="price">$18</span></div>
+        <p class="desc">Bengali sweet yogurt, jaggery crust, candied kumquat, micro basil.</p>
+        <div class="meta"><span class="tag veg">Vegetarian</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1605478392213-7e8d33ec1f99?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Hand-Rolled Paan, House Selection</h3><span class="dots"></span><span class="price">$12</span></div>
+        <p class="desc">Three paan from our cart — sweet, savoury, smoked. Rolled at the table.</p>
+        <div class="meta"><span class="tag signature">Signature</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============= DRINKS ============= -->
+<section class="menu-sec" id="drinks">
+  <div class="bg-pattern pattern-mandala"></div>
+  <div class="menu-head reveal">
+    <div class="line"></div>
+    <div class="title">
+      <div class="eyebrow">From the Bar</div>
+      <h2><span class="script">Drinks</span>&amp; Pairings</h2>
+      <div class="sub">House cocktails, wines, and a small library of digestifs</div>
+    </div>
+    <div class="line r"></div>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Cardamom Negroni</h3><span class="dots"></span><span class="price">$22</span></div>
+        <p class="desc">Tanqueray Ten, Campari, sweet vermouth, fat-washed with green cardamom.</p>
+        <div class="meta"><span class="tag signature">House</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Masala Chai Old Fashioned</h3><span class="dots"></span><span class="price">$24</span></div>
+        <p class="desc">Black-tea-infused rye, jaggery, cinnamon, single Assam clove.</p>
+        <div class="meta"><span class="tag signature">House</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Tamarind Whisky Sour</h3><span class="dots"></span><span class="price">$22</span></div>
+        <p class="desc">Amrut Indian single malt, tamarind, lime, aquafaba, black salt rim.</p>
+        <div class="meta"></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>Rosewater Gimlet</h3><span class="dots"></span><span class="price">$20</span></div>
+        <p class="desc">Roku gin, fresh lime cordial, rosewater, hand-shaved cucumber.</p>
+        <div class="meta"><span class="tag veg">Non-Alcoholic Option</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>The Tasting Wine Pairing · 5 Pours</h3><span class="dots"></span><span class="price">$120</span></div>
+        <p class="desc">Five wines, hand-paired to the tasting menu by our head sommelier, Mira Doshi.</p>
+        <div class="meta"><span class="tag signature">Cellar Reserve</span></div>
+      </div>
+    </div>
+
+    <div class="m-item reveal delay-1">
+      <div class="thumb"><img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&q=80" alt=""></div>
+      <div>
+        <div class="top"><h3>The Non-Alcoholic Pairing</h3><span class="dots"></span><span class="price">$80</span></div>
+        <p class="desc">Five hand-blended drinks — tamarind shrub, saffron kefir, smoked tea, jasmine, paan.</p>
+        <div class="meta"><span class="tag veg">Zero Proof</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- LEGEND -->
+<div class="legend">
+  <div class="item"><span class="dot" style="background:#8fbc8f"></span> Vegetarian / Plant-Forward</div>
+  <div class="item"><span class="dot" style="background:var(--copper-soft)"></span> Spice Level · 1 to 3</div>
+  <div class="item"><span class="dot" style="background:var(--gold)"></span> House Signature</div>
+  <div class="item"><span class="dot" style="background:#5f9ea0"></span> Gluten Free Option Available</div>
+</div>
+
+<!-- CTA -->
+<section class="section reserve" style="background: linear-gradient(180deg, var(--navy-ink), var(--navy)); padding-top: 100px;">
+  <div class="reserve-inner" style="text-align:center; max-width: 800px; margin: 0 auto;">
+    <div class="eyebrow reveal" style="justify-content:center">Reservations</div>
+    <h2 class="display-2 reveal delay-1" style="margin: 20px 0;"><span class="script">Hold</span>a table for the evening.</h2>
+    <p class="reveal delay-2">A small allergen note: every dish is prepared in a kitchen that handles dairy, nuts, and wheat. Please let our team know — we will adapt with care.</p>
+    <div class="reveal delay-3" style="margin-top: 36px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;">
+      <a href="contact.html" class="btn btn-solid">Reserve a Table <span class="arrow"></span></a>
+      <a href="catering.html" class="btn">Private Dining <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">
+          <img src="assets/logo.png" alt="">
+          </div>
+        <p class="tag">A thirty-eight seat dining room where the embered soul of an Indian kitchen meets the precise hand of American fine dining.</p>
+        <div class="socials" style="margin-top: 26px;">
+          <a aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          <a aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 4 14 14m0 0L6 4h4l5 6 5-6h2zM6 20l6-7"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li><a>118 Mercer Street</a></li>
+          <li><a>SoHo, New York 10012</a></li>
+          <li><a>+1 (212) 555 — 0140</a></li>
+          <li><a>tables@themonks.nyc</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul>
+          <li><a>Tuesday — Thursday · 5:00 PM — 11:00 PM</a></li>
+          <li><a>Friday — Saturday · 5:00 PM — 12:00 AM</a></li>
+          <li><a>Sunday · 5:00 PM — 10:30 PM</a></li>
+          <li><a>Monday · Closed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="catering.html">Private Catering</a></li>
+          <li><a href="contact.html">Reservations</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <div>© 2026 MONKS · INDIAN FUSION · NEW YORK</div>
+      <div>CRAFTED WITH RESPECT FOR FIRE, SALT &amp; SPICE</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+<script>
+  // category nav active state
+  const links = document.querySelectorAll('.cat-nav a');
+  const sections = [...links].map(a => document.querySelector(a.getAttribute('href')));
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const i = sections.indexOf(e.target);
+        if (i >= 0) links[i].classList.add('active');
+      }
+    });
+  }, { rootMargin: '-40% 0px -50% 0px' });
+  sections.forEach(s => s && obs.observe(s));
+</script>
+</body>
+</html>

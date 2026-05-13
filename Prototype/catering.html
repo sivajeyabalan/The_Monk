@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monks — Catering &amp; Private Events</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+<style>
+  /* PAGE HERO */
+  .page-hero {
+    position: relative; min-height: 80vh; padding: 200px 56px 90px;
+    display: flex; align-items: flex-end; overflow: hidden;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(rgba(2,24,39,0.45), rgba(2,24,39,0.95)),
+      url("https://images.unsplash.com/photo-1559339352-11d035aa65de?w=2200&q=80") center/cover no-repeat;
+  }
+  .page-hero-pattern {
+    position: absolute; inset: 0; opacity: 0.16; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'><g fill='none' stroke='%23c9a55b' stroke-width='0.6' opacity='0.6'><circle cx='300' cy='300' r='280'/><circle cx='300' cy='300' r='220'/><circle cx='300' cy='300' r='160'/><circle cx='300' cy='300' r='100'/><circle cx='300' cy='300' r='40'/></g></svg>");
+    background-position: 90% center; background-repeat: no-repeat; background-size: 700px;
+  }
+  .page-hero-inner { position: relative; z-index: 1; max-width: 1400px; margin: 0 auto; width: 100%; }
+  .crumbs { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; }
+  .crumbs a { color: rgba(245,237,224,0.6); }
+  .page-hero h1 {
+    font-family: var(--f-display); font-weight: 300;
+    font-size: clamp(56px, 9vw, 140px); line-height: 0.92; letter-spacing: -0.02em;
+  }
+  .page-hero h1 .script { display: block; color: var(--gold); font-size: 0.45em; margin-bottom: -8px; }
+  .page-hero .lead { max-width: 640px; margin-top: 30px; font-size: 18px; }
+  .page-hero .actions { margin-top: 36px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* INTRO */
+  .intro-grid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 80px; align-items: center;
+  }
+  .intro-grid .imgs { position: relative; height: 600px; }
+  .intro-grid .imgs .imgframe { position: absolute; }
+  .intro-grid .imgs .a { width: 70%; height: 70%; top: 0; left: 0; }
+  .intro-grid .imgs .b { width: 50%; height: 50%; bottom: 0; right: 0; border: 6px solid var(--navy-ink); border-radius: 18px; }
+  .intro-grid .imgs .seal {
+    position: absolute; top: 24px; right: 24px; z-index: 3;
+    width: 130px; height: 130px; border-radius: 50%;
+    background: var(--navy-ink); border: 1px solid var(--gold);
+    display: grid; place-items: center; text-align: center;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 130' fill='none' stroke='%23c9a55b' stroke-width='0.5'><circle cx='65' cy='65' r='62'/><circle cx='65' cy='65' r='54'/></svg>");
+    background-size: contain;
+  }
+  .intro-grid .imgs .seal .y { font-family: var(--f-script); color: var(--gold); font-size: 30px; line-height: 1; }
+  .intro-grid .imgs .seal .t { font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,237,224,0.7); margin-top: 4px; }
+
+  /* PACKAGES */
+  .packages {
+    background: linear-gradient(180deg, var(--navy-ink), var(--navy));
+    position: relative; overflow: hidden;
+  }
+  .packages-pattern {
+    position: absolute; inset: 0; opacity: 0.05; pointer-events: none;
+  }
+  .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; position: relative; z-index: 1; }
+  .pk-card {
+    position: relative; padding: 40px 36px; border-radius: 24px;
+    background: linear-gradient(180deg, rgba(245,237,224,0.05), rgba(245,237,224,0.01));
+    border: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+    transition: all 0.5s ease;
+    display: flex; flex-direction: column;
+  }
+  .pk-card:hover { transform: translateY(-8px); border-color: rgba(201,165,91,0.4); box-shadow: 0 30px 60px -20px rgba(0,0,0,0.5); }
+  .pk-card.featured {
+    background: linear-gradient(180deg, rgba(201,165,91,0.18), rgba(184,115,51,0.06) 50%, rgba(245,237,224,0.02));
+    border-color: var(--gold);
+  }
+  .pk-card .pk-img { aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; margin-bottom: 26px; position: relative; }
+  .pk-card .pk-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s ease; }
+  .pk-card:hover .pk-img img { transform: scale(1.08); }
+  .pk-card .tag {
+    position: absolute; top: 18px; left: 18px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(2, 24, 39, 0.7); border: 1px solid var(--gold); color: var(--gold);
+    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    backdrop-filter: blur(10px);
+  }
+  .pk-card .name { font-family: var(--f-script); color: var(--gold); font-size: 30px; margin-bottom: 6px; }
+  .pk-card h3 { font-family: var(--f-display); font-size: 32px; margin-bottom: 14px; }
+  .pk-card .price { display: flex; align-items: baseline; gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .pk-card .price .v { font-family: var(--f-display); font-size: 42px; color: var(--gold); }
+  .pk-card .price .u { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(245,237,224,0.5); }
+  .pk-card ul { list-style: none; display: flex; flex-direction: column; gap: 12px; flex: 1; margin-bottom: 26px; }
+  .pk-card ul li { display: flex; gap: 12px; font-size: 14px; color: rgba(245,237,224,0.78); line-height: 1.5; }
+  .pk-card ul li::before {
+    content: ""; flex-shrink: 0; width: 10px; height: 10px; margin-top: 7px;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='%23c9a55b'><polygon points='5,0 6,4 10,5 6,6 5,10 4,6 0,5 4,4'/></svg>") center/contain no-repeat;
+  }
+
+  /* SERVICES STRIP */
+  .services {
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: var(--navy-ink);
+  }
+  .svc-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .svc {
+    padding: 60px 40px; border-right: 1px solid var(--line);
+    position: relative; overflow: hidden;
+    transition: background 0.4s;
+  }
+  .svc:last-child { border-right: none; }
+  .svc:hover { background: rgba(201,165,91,0.05); }
+  .svc::before {
+    content:""; position: absolute; top: -50%; right: -30%; width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(201,165,91,0.15), transparent 70%);
+    opacity: 0; transition: opacity 0.4s; pointer-events: none;
+  }
+  .svc:hover::before { opacity: 1; }
+  .svc .ix { font-family: var(--f-script); color: var(--gold); font-size: 38px; line-height: 1; margin-bottom: 16px; }
+  .svc h4 { font-family: var(--f-display); font-size: 22px; margin-bottom: 10px; }
+  .svc p { font-size: 13px; }
+
+  /* PROCESS */
+  .process { position: relative; overflow: hidden; }
+  .pr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .pr-img { position: relative; aspect-ratio: 4/5; border-radius: 24px; overflow: hidden; }
+  .pr-img img { width:100%; height:100%; object-fit: cover; }
+  .pr-img .arch {
+    position: absolute; top: 24px; left: 24px; right: 24px; bottom: 24px;
+    border: 1px solid rgba(245,237,224,0.4); border-radius: 200px 200px 16px 16px;
+    pointer-events: none;
+  }
+  .steps { display: flex; flex-direction: column; gap: 0; }
+  .step {
+    display: grid; grid-template-columns: 64px 1fr; gap: 28px; align-items: flex-start;
+    padding: 28px 0; border-top: 1px solid var(--line);
+    transition: padding 0.4s;
+  }
+  .step:last-child { border-bottom: 1px solid var(--line); }
+  .step:hover { padding-left: 16px; }
+  .step .n {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(201,165,91,0.1); border: 1px solid var(--gold);
+    display: grid; place-items: center; color: var(--gold);
+    font-family: var(--f-display); font-size: 22px;
+  }
+  .step h4 { font-family: var(--f-display); font-size: 24px; margin-bottom: 6px; }
+  .step p { font-size: 14px; }
+
+  /* MENU EXAMPLE */
+  .sample-menu {
+    background: linear-gradient(180deg, var(--navy-ink), var(--navy-ink));
+    position: relative; overflow: hidden;
+  }
+  .sample-menu::before {
+    content:""; position: absolute; inset: 0; opacity: 0.07;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><g fill='none' stroke='%23c9a55b' stroke-width='0.6'><path d='M40 110 C 10 90 20 40 60 30 C 100 22 120 60 100 90 C 86 110 60 110 56 92 C 54 80 64 70 76 72'/><circle cx='76' cy='72' r='3'/></g></svg>");
+  }
+  .sm-card {
+    max-width: 900px; margin: 0 auto; position: relative;
+    padding: 70px; border-radius: 28px;
+    background: linear-gradient(180deg, rgba(245,237,224,0.06), rgba(245,237,224,0.01));
+    border: 1px solid var(--gold);
+    backdrop-filter: blur(20px);
+  }
+  .sm-card::before {
+    content:""; position: absolute; top: 24px; left: 24px; right: 24px; bottom: 24px;
+    border: 1px solid rgba(201, 165, 91, 0.2);
+    border-radius: 18px; pointer-events: none;
+  }
+  .sm-card .header { text-align: center; margin-bottom: 40px; }
+  .sm-card .header .eyebrow { justify-content: center; margin-bottom: 14px; }
+  .sm-card .header h2 { font-size: 48px; }
+  .sm-card .header h2 .script { color: var(--gold); }
+  .sm-card .header .sub { font-family: var(--f-script); color: var(--gold); font-size: 24px; margin-top: 8px; }
+  .sm-courses { display: flex; flex-direction: column; gap: 22px; }
+  .sm-course { padding: 18px 0; border-bottom: 1px dashed var(--line); display: grid; grid-template-columns: 60px 1fr; gap: 28px; }
+  .sm-course:last-child { border-bottom: none; }
+  .sm-course .ix { font-family: var(--f-script); color: var(--gold); font-size: 28px; line-height: 1.2; }
+  .sm-course h4 { font-family: var(--f-display); font-size: 22px; margin-bottom: 6px; }
+  .sm-course p { font-size: 13px; }
+
+  /* TESTIMONIAL */
+  .ctest {
+    padding: 100px 56px;
+    background: linear-gradient(180deg, var(--navy-ink), var(--navy));
+    position: relative; overflow: hidden;
+    text-align: center;
+  }
+  .ctest-inner { max-width: 900px; margin: 0 auto; position: relative; }
+  .ctest .quote {
+    font-family: var(--f-script); font-size: 180px; color: var(--gold);
+    opacity: 0.2; line-height: 0.8; margin-bottom: -50px;
+  }
+  .ctest blockquote {
+    font-family: var(--f-display); font-size: clamp(22px, 2.6vw, 36px);
+    line-height: 1.4; font-weight: 300; color: var(--ivory); font-style: italic;
+    margin: 0 auto 40px; max-width: 800px;
+  }
+  .ctest .by { display: flex; align-items: center; justify-content: center; gap: 18px; }
+  .ctest .av {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--copper));
+    color: var(--navy-ink); display: grid; place-items: center;
+    font-family: var(--f-display); font-size: 22px;
+  }
+  .ctest .nm { font-family: var(--f-display); font-size: 20px; }
+  .ctest .ro { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(245,237,224,0.55); margin-top: 4px; }
+
+  /* INQUIRY */
+  .inquiry {
+    padding: 130px 56px;
+    background:
+      linear-gradient(rgba(2,24,39,0.92), rgba(2,24,39,0.96)),
+      url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=2000&q=80") center/cover no-repeat;
+    position: relative; overflow: hidden;
+  }
+  .inquiry::before {
+    content:""; position: absolute; inset: 0; opacity: 0.12; pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'><g fill='none' stroke='%23c9a55b' stroke-width='0.5'><circle cx='120' cy='120' r='100'/><circle cx='120' cy='120' r='70'/><circle cx='120' cy='120' r='40'/></g></svg>");
+  }
+  .inq-grid { max-width: 1200px; margin: 0 auto; position: relative; display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; align-items: center; }
+  .inq-form {
+    padding: 44px; border-radius: 22px;
+    background: rgba(2, 18, 30, 0.6); border: 1px solid var(--line);
+    backdrop-filter: blur(20px);
+  }
+  .inq-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 18px; }
+  .inq-form label { display: flex; flex-direction: column; gap: 6px; }
+  .inq-form .l { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+  .inq-form input, .inq-form select, .inq-form textarea {
+    background: rgba(245, 237, 224, 0.05); border: 1px solid var(--line);
+    border-radius: 10px; padding: 14px 16px;
+    font-family: var(--f-body); font-size: 14px; color: var(--ivory); outline: none;
+    transition: border 0.3s;
+  }
+  .inq-form input:focus, .inq-form select:focus, .inq-form textarea:focus { border-color: var(--gold); }
+  .inq-form textarea { resize: vertical; min-height: 110px; font-family: var(--f-body); }
+
+  @media (max-width: 1100px) {
+    .intro-grid, .pr-grid, .inq-grid { grid-template-columns: 1fr; gap: 60px; }
+    .pk-grid { grid-template-columns: 1fr; }
+    .svc-grid { grid-template-columns: 1fr 1fr; }
+    .svc { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 700px) {
+    .svc-grid { grid-template-columns: 1fr; }
+    .inq-form .row { grid-template-columns: 1fr; }
+    .sm-card { padding: 44px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" data-screen-label="05 Catering">
+  <a class="nav-brand" href="index.html">
+    <img src="assets/logo.png" alt="Monks">
+    </a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="catering.html" class="active">Catering</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <a href="#inquiry" class="btn btn-solid">Enquire <span class="arrow"></span></a>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="page-hero-pattern"></div>
+  <div class="page-hero-inner">
+    <div class="crumbs reveal"><a href="index.html">Home</a> · Catering</div>
+    <h1 class="reveal delay-1"><span class="script">Catering</span>&amp; Private Events</h1>
+    <p class="lead reveal delay-2">From a private dinner for ten in our chef's room, to a five-hundred-guest wedding under the open sky — the kitchen of Monks, brought to the place that matters to you.</p>
+    <div class="actions reveal delay-3">
+      <a href="#packages" class="btn btn-solid">View Packages <span class="arrow"></span></a>
+      <a href="#inquiry" class="btn">Begin an Enquiry <span class="arrow"></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO -->
+<section class="section">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="imgs reveal">
+        <div class="imgframe a"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200&q=80" alt=""></div>
+        <div class="imgframe b"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=900&q=80" alt=""></div>
+        <div class="seal"><div><div class="y">Private</div><div class="t">Hospitality</div></div></div>
+      </div>
+      <div class="reveal delay-1">
+        <div class="eyebrow left">Our Catering Practice</div>
+        <h2 class="display-2"><span class="script">A kitchen,</span>brought to your evening.</h2>
+        <p style="margin: 24px 0 18px; font-size: 18px;">For eleven years, Chef Arjun and our team have closed the dining room once a quarter and travelled — to a vineyard in Hudson Valley, to a private library in Boston, to the roof of a SoHo loft.</p>
+        <p>We do not cater. We host, in the place of your choosing. Every event is built around a single tasting menu — composed for the room, the guest list, and the season we find ourselves in.</p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 32px;">
+          <div style="padding: 20px; border: 1px solid var(--line); border-radius: 14px;">
+            <div style="font-family: var(--f-display); font-size: 32px; color: var(--gold);">10 – 500</div>
+            <div style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(245,237,224,0.6); margin-top: 6px;">Guest Capacity</div>
+          </div>
+          <div style="padding: 20px; border: 1px solid var(--line); border-radius: 14px;">
+            <div style="font-family: var(--f-display); font-size: 32px; color: var(--gold);">240+</div>
+            <div style="font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(245,237,224,0.6); margin-top: 6px;">Events Hosted</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="svc-grid">
+    <div class="svc reveal">
+      <div class="ix">i.</div>
+      <h4>Weddings</h4>
+      <p>From intimate ceremonies of forty, to multi-day Indian weddings of five hundred — a kitchen tailored to your traditions and the seasons of your home.</p>
+    </div>
+    <div class="svc reveal delay-1">
+      <div class="ix">ii.</div>
+      <h4>Corporate &amp; Galas</h4>
+      <p>Board dinners, foundation galas, product launches. Discreet, on-brand service for the rooms where reputation is built.</p>
+    </div>
+    <div class="svc reveal delay-2">
+      <div class="ix">iii.</div>
+      <h4>Private Dining</h4>
+      <p>Our chef's room seats twelve, in a glass-walled corner of the kitchen. The tasting menu is composed in the room with you, the morning of.</p>
+    </div>
+    <div class="svc reveal delay-3">
+      <div class="ix">iv.</div>
+      <h4>Chef at Home</h4>
+      <p>The full kitchen, in your home — for anniversaries, birthdays, and small weeknight dinners that deserve to be remembered.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="section packages" id="packages">
+  <div class="packages-pattern pattern-mandala"></div>
+  <div class="container">
+    <div class="s-head reveal">
+      <div class="eyebrow">Curated Packages</div>
+      <h2 class="display-2"><span class="script">Three</span>Ways to Host.</h2>
+      <p>A starting point, not a fixed point. Every package is a draft we re-write together once we know the room you are hosting in.</p>
+      <div class="divider-ornament" style="margin-top: 20px;"><span class="line"></span><span class="lotus"></span><span class="line"></span></div>
+    </div>
+
+    <div class="pk-grid">
+
+      <article class="pk-card reveal">
+        <div class="pk-img"><span class="tag">Intimate</span><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=1000&q=80" alt=""></div>
+        <div class="name">The Ember</div>
+        <h3>Private Dining for Ten</h3>
+        <div class="price">
+          <span class="v">$2,800</span><span class="u">+ tax · per evening</span>
+        </div>
+        <ul>
+          <li>Seven course tasting menu, composed for the table</li>
+          <li>Our chef's room or a private corner of the dining room</li>
+          <li>Dedicated chef de partie, sommelier and captain</li>
+          <li>Hand-printed menu cards, signed at the close of the evening</li>
+          <li>Optional cocktail hour with three house pours</li>
+        </ul>
+        <a href="#inquiry" class="btn">Begin an Enquiry <span class="arrow"></span></a>
+      </article>
+
+      <article class="pk-card featured reveal delay-1">
+        <div class="pk-img"><span class="tag" style="background: var(--gold); color: var(--navy-ink); border-color: var(--gold);">Most Chosen</span><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&q=80" alt=""></div>
+        <div class="name">The Procession</div>
+        <h3>The Wedding Reception</h3>
+        <div class="price">
+          <span class="v">$185</span><span class="u">per guest · starting</span>
+        </div>
+        <ul>
+          <li>Nine course tasting · or a six course family-style banquet</li>
+          <li>Full kitchen brigade on-site, eight to fourteen hands</li>
+          <li>Cocktail hour, wine pairings, and a paan cart for the close</li>
+          <li>Custom menu printing, table cards, and dessert installation</li>
+          <li>Coordination with your planner, florist and venue</li>
+          <li>Dietary, vegetarian, vegan and Jain menus on request</li>
+        </ul>
+        <a href="#inquiry" class="btn btn-solid">Begin an Enquiry <span class="arrow"></span></a>
+      </article>
+
+      <article class="pk-card reveal delay-2">
+        <div class="pk-img"><span class="tag">Corporate</span><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1000&q=80" alt=""></div>
+        <div class="name">The Pavilion</div>
+        <h3>Galas &amp; Brand Evenings</h3>
+        <div class="price">
+          <span class="v">$220</span><span class="u">per guest · starting</span>
+        </div>
+        <ul>
+          <li>Five course seated dinner or eight-station tasting reception</li>
+          <li>Bar programme of three signature cocktails, on-brand</li>
+          <li>Branded menu cards, table linens and dessert installation</li>
+          <li>Chef-led table visits for sponsor or honoree tables</li>
+          <li>End-of-evening guest take-aways — paan, kulfi, or chai</li>
+        </ul>
+        <a href="#inquiry" class="btn">Begin an Enquiry <span class="arrow"></span></a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+  <div class="container">
+    <div class="pr-grid">
+      <div class="reveal">
+        <div class="eyebrow left">From First Call to Last Course</div>
+        <h2 class="display-2" style="margin: 16px 0 30px;"><span class="script">Our</span>Process.</h2>
+        <div class="steps">
+          <div class="step reveal">
+            <div class="n">i.</div>
+            <div><h4>The Conversation</h4><p>A thirty-minute call with our events director. We listen first — to the occasion, the room, the people, and the story you are hoping to tell across the evening.</p></div>
+          </div>
+          <div class="step reveal">
+            <div class="n">ii.</div>
+            <div><h4>The Tasting</h4><p>Two weeks later, we invite you to the dining room for a private tasting. Six plates, drawn from the working menu — to be adjusted, debated, and chosen together.</p></div>
+          </div>
+          <div class="step reveal">
+            <div class="n">iii.</div>
+            <div><h4>The Composition</h4><p>Chef Arjun writes a single menu for your evening. You receive a signed draft, hand-printed, with notes on every plate, every spice, every pairing.</p></div>
+          </div>
+          <div class="step reveal">
+            <div class="n">iv.</div>
+            <div><h4>The Evening</h4><p>Our brigade arrives six hours before the first guest. We cook. We serve. We linger only as long as the room asks us to. We leave the kitchen as we found it.</p></div>
+          </div>
+          <div class="step reveal">
+            <div class="n">v.</div>
+            <div><h4>The Keepsake</h4><p>A signed menu, a single dish from the evening preserved in print, and a hand-written note posted to your home in the week that follows.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="pr-img reveal delay-1">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=80" alt="">
+        <div class="arch"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE MENU -->
+<section class="section sample-menu">
+  <div class="container">
+    <div class="sm-card reveal">
+      <div class="header">
+        <div class="eyebrow">A Sample Composition</div>
+        <h2><span class="script">Nine</span>Courses, for an Evening of Forty</h2>
+        <div class="sub">— for the Mehta wedding · Hudson Valley · May 2026 —</div>
+      </div>
+      <div class="sm-courses">
+        <div class="sm-course"><div class="ix">i.</div><div><h4>Avocado Pani Puri, Cardamom Negroni</h4><p>A welcome amuse — six puris, avocado-mint water, served alongside a thimble of our house negroni.</p></div></div>
+        <div class="sm-course"><div class="ix">ii.</div><div><h4>Burrata, Kasundi &amp; Black Honey</h4><p>Hand-stretched burrata, Bengali kasundi mustard oil, wild black honey, charred sourdough.</p></div></div>
+        <div class="sm-course"><div class="ix">iii.</div><div><h4>Tandoori Quail, Black Cardamom Glaze</h4><p>House signature — twelve-hour brine, charred over Kashmiri lump-wood, bourbon-cardamom glaze.</p></div></div>
+        <div class="sm-course"><div class="ix">iv.</div><div><h4>Hearth-Charred Oysters, Coconut Mignonette</h4><p>Six Blue Point oysters, kissed by the hearth, coconut-toddy mignonette, fried curry leaf.</p></div></div>
+        <div class="sm-course"><div class="ix">v.</div><div><h4>Saffron Risotto, Burnt Garlic Tadka</h4><p>Carnaroli rice, Kashmiri saffron, tadka of burnt garlic and curry leaf — a quiet pause.</p></div></div>
+        <div class="sm-course"><div class="ix">vi.</div><div><h4>Saffron Lamb Shank, Smoked Coconut Foam</h4><p>The main movement — forty-eight hour braise, lifted by smoked coconut milk foam.</p></div></div>
+        <div class="sm-course"><div class="ix">vii.</div><div><h4>A Trio of Breads, At The Table</h4><p>Hand-rolled kulcha, naan, and ulte tawa parotta — torn at the table, with three house chutneys.</p></div></div>
+        <div class="sm-course"><div class="ix">viii.</div><div><h4>Damascena Rose Kulfi, Pistachio Brittle</h4><p>Hand-churned kulfi, Damascena rose petals, Sicilian pistachio brittle, twenty-four karat leaf.</p></div></div>
+        <div class="sm-course"><div class="ix">ix.</div><div><h4>Hand-Rolled Paan &amp; House Digestifs</h4><p>Three paan from our cart — sweet, savoury, smoked — and a cardamom-cinnamon digestif.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="ctest">
+  <div class="ctest-inner reveal">
+    <div class="quote">"</div>
+    <blockquote>"They cooked at our wedding for two hundred and fifty people, in a tent on the side of a vineyard. Eight months later, our guests still send me photos of the lamb. I don't know how they do it. I don't think they know how they do it either."</blockquote>
+    <div class="by">
+      <div class="av">P</div>
+      <div style="text-align: left;">
+        <div class="nm">Priya &amp; Daniel Mehta</div>
+        <div class="ro">A Wedding, Hudson Valley · May 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INQUIRY -->
+<section class="inquiry" id="inquiry">
+  <div class="inq-grid">
+    <div class="reveal">
+      <div class="eyebrow left">Begin An Enquiry</div>
+      <h2 class="display-2" style="margin: 16px 0 24px;"><span class="script">Tell us</span>about the evening.</h2>
+      <p style="margin-bottom: 32px;">Send us a few lines about the room and the occasion. Our events director Mira will reply, by hand, within two working days.</p>
+      <div style="display: flex; flex-direction: column; gap: 16px; font-size: 14px;">
+        <div style="display: flex; gap: 14px; align-items: center;"><span style="color: var(--gold); font-family: var(--f-script); font-size: 22px;">Call</span> +1 (212) 555 — 0140</div>
+        <div style="display: flex; gap: 14px; align-items: center;"><span style="color: var(--gold); font-family: var(--f-script); font-size: 22px;">Write</span> events@themonks.nyc</div>
+        <div style="display: flex; gap: 14px; align-items: center;"><span style="color: var(--gold); font-family: var(--f-script); font-size: 22px;">Visit</span> 118 Mercer Street, SoHo NY</div>
+      </div>
+    </div>
+
+    <form class="inq-form reveal delay-1" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Sent · We will be in touch';">
+      <div class="row">
+        <label><span class="l">Your Name</span><input type="text" placeholder="First &amp; last" required></label>
+        <label><span class="l">Email</span><input type="email" placeholder="you@somewhere.com" required></label>
+      </div>
+      <div class="row">
+        <label><span class="l">Type of Event</span>
+          <select>
+            <option>Wedding</option>
+            <option>Corporate Gala</option>
+            <option>Private Dinner</option>
+            <option>Chef at Home</option>
+            <option>Brand Launch</option>
+            <option>Anniversary / Birthday</option>
+          </select>
+        </label>
+        <label><span class="l">Guest Count</span>
+          <select>
+            <option>10 – 25</option>
+            <option>25 – 50</option>
+            <option selected>50 – 120</option>
+            <option>120 – 250</option>
+            <option>250 – 500</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label><span class="l">Preferred Date</span><input type="date" value="2026-09-12"></label>
+        <label><span class="l">Location</span><input type="text" placeholder="City or venue" value="Hudson Valley, NY"></label>
+      </div>
+      <label style="display: flex; flex-direction: column; gap: 6px;">
+        <span class="l">A Few Lines About The Evening</span>
+        <textarea placeholder="The occasion, the room, anything we should know about you, your guests, or the food you love."></textarea>
+      </label>
+      <button type="submit" class="btn btn-solid" style="margin-top: 24px; width: 100%; justify-content: center;">Send Enquiry <span class="arrow"></span></button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-line">
+          <img src="assets/logo.png" alt="">
+          </div>
+        <p class="tag">A thirty-eight seat dining room where the embered soul of an Indian kitchen meets the precise hand of American fine dining.</p>
+        <div class="socials" style="margin-top: 26px;">
+          <a aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg></a>
+          <a aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a aria-label="Twitter"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 4 14 14m0 0L6 4h4l5 6 5-6h2zM6 20l6-7"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Visit</h4><ul><li><a>118 Mercer Street</a></li><li><a>SoHo, New York 10012</a></li><li><a>+1 (212) 555 — 0140</a></li><li><a>tables@themonks.nyc</a></li></ul></div>
+      <div><h4>Hours</h4><ul><li><a>Tuesday — Thursday · 5:00 PM — 11:00 PM</a></li><li><a>Friday — Saturday · 5:00 PM — 12:00 AM</a></li><li><a>Sunday · 5:00 PM — 10:30 PM</a></li><li><a>Monday · Closed</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="about.html">About</a></li><li><a href="menu.html">Menu</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="catering.html">Private Catering</a></li><li><a href="contact.html">Reservations</a></li></ul></div>
+    </div>
+    <div class="footer-base">
+      <div>© 2026 MONKS · INDIAN FUSION · NEW YORK</div>
+      <div>CRAFTED WITH RESPECT FOR FIRE, SALT &amp; SPICE</div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/shared.js"></script>
+</body>
+</html>
